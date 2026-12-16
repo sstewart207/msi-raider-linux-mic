@@ -35,3 +35,12 @@ Speaker amplifier tuning is outside the scope of this project.
 ## Upstream status
 
 Pending comparison against mainline Linux and review for upstream submission.
+
+## Credits
+
+- **Shane Stewart** — Project author, maintainer, kernel development and physical hardware validation.
+- **ChatGPT (OpenAI)** — AI-assisted kernel debugging, patch development, deployment and documentation.
+
+Developed collaboratively using an AI-first software engineering workflow.
+
+Original Linux kernel contributors retain their respective copyright and attribution.
