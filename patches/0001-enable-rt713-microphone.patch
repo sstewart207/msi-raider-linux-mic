@@ -1,0 +1,21 @@
+--- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+@@ -455,11 +455,16 @@
+ };
+ 
+ /* MSI MS-2651: RT713 jack on link 0 and stereo RT1320s on link 2. */
++static const struct snd_soc_acpi_endpoint raider_jack_dmic_endpoints[] = {
++	{ .num = 0, .aggregated = 0, .group_position = 0, .group_id = 0 },
++	{ .num = 1, .aggregated = 0, .group_position = 0, .group_id = 0 },
++};
++
+ static const struct snd_soc_acpi_adr_device rt713_0_adr[] = {
+ 	{
+ 		.adr = 0x000031025D071301ull,
+-		.num_endpoints = 1,
+-		.endpoints = &single_endpoint,
++		.num_endpoints = ARRAY_SIZE(raider_jack_dmic_endpoints),
++		.endpoints = raider_jack_dmic_endpoints,
+ 		.name_prefix = "rt713"
+ 	}
+ };

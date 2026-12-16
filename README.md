@@ -1,0 +1,37 @@
+# MSI Raider Linux Microphone Fix
+
+Linux kernel ASoC SoundWire microphone support for the MSI Raider 16 HX B2WH.
+
+## Validated hardware
+
+- Motherboard: MSI MS-2651
+- Processor: Intel Core Ultra 9 275HX
+- Audio codec: Realtek RT713
+- Distribution: EndeavourOS
+- Tested kernel: 7.3.8-arch1-1
+
+## Problem
+
+The internal microphone was not exposed as an ALSA capture device because the RT713 configuration declared only one endpoint.
+
+## Solution
+
+Enable a second RT713 endpoint in `soc-acpi-intel-arl-match.c`, allowing the internal microphone to enumerate.
+
+## Hardware validation
+
+- Custom kernel module: PASS
+- ALSA microphone enumeration: PASS
+- Microphone recording: PASS
+- Browser microphone functionality: PASS
+- Persistent boot configuration: PASS
+
+## Dependencies
+
+The patch was validated against an existing speaker-enabled kernel configuration. Standalone compatibility with stock Linux remains to be verified.
+
+Speaker amplifier tuning is outside the scope of this project.
+
+## Upstream status
+
+Pending comparison against mainline Linux and review for upstream submission.
