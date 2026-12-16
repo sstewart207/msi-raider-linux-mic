@@ -34,7 +34,14 @@ Speaker amplifier tuning is outside the scope of this project.
 
 ## Upstream status
 
-Related RT713 and dual RT1320 support was previously developed upstream by JJ Gault for the MSI Raider B2WI. Our independently developed microphone fix is hardware-validated on the B2WH using kernel 7.3.8-arch1-1. Compatibility with the official upstream implementation remains to be tested.
+Related RT713 and dual RT1320 support was previously developed upstream by JJ Gault for the MSI Raider B2WI. Our independently developed microphone fix is hardware-validated on the B2WH using kernel 7.3.8-arch1-1. On 2026-12-16, the Raider Upstream Audio Test boot image was successfully tested on the B2WH. ALSA exposed the internal microphone as `plughw:1,4`; PipeWire exposed SoundWire Microphones as the default input. A five-second stereo capture at 48 kHz, S16_LE completed without errors, and audible recorded music was confirmed during playback. Exact loaded-module provenance and standalone stock-kernel compatibility remain to be verified.
+
+## Upstream test reproduction
+
+```bash
+arecord -l && wpctl status
+arecord -D plughw:1,4 -f S16_LE -r 48000 -c 2 -d 5 /tmp/upstream-mic-test.wav && aplay /tmp/upstream-mic-test.wav
+```
 
 ## Credits
 
