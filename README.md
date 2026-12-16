@@ -34,7 +34,7 @@ Speaker amplifier tuning is outside the scope of this project.
 
 ## Upstream status
 
-Pending comparison against mainline Linux and review for upstream submission.
+Related RT713 and dual RT1320 support was previously developed upstream by JJ Gault for the MSI Raider B2WI. Our independently developed microphone fix is hardware-validated on the B2WH using kernel 7.3.8-arch1-1. Compatibility with the official upstream implementation remains to be tested.
 
 ## Credits
 
