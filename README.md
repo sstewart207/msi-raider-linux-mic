@@ -44,3 +44,9 @@ Pending comparison against mainline Linux and review for upstream submission.
 Developed collaboratively using an AI-first software engineering workflow.
 
 Original Linux kernel contributors retain their respective copyright and attribution.
+
+## License
+
+The kernel patch is licensed under GPL-2.0-only.
+
+Original source copyright (c) 2023 Intel Corporation. Existing contributor attribution is retained.
