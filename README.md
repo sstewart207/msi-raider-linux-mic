@@ -2,6 +2,10 @@
 
 Linux kernel ASoC SoundWire microphone support for the MSI Raider 16 HX B2WH.
 
+**Status: microphone functionality validated; historical patch retained for reference.** The tested upstream-style implementation already provides the required microphone endpoint on the B2WH. Do not apply the historical patch on top of that implementation.
+
+See the [hardware validation report](docs/hardware-validation.md) for test evidence and limitations.
+
 ## Validated hardware
 
 - Motherboard: MSI MS-2651
@@ -14,9 +18,9 @@ Linux kernel ASoC SoundWire microphone support for the MSI Raider 16 HX B2WH.
 
 The internal microphone was not exposed as an ALSA capture device because the RT713 configuration declared only one endpoint.
 
-## Solution
+## Historical solution
 
-Enable a second RT713 endpoint in `soc-acpi-intel-arl-match.c`, allowing the internal microphone to enumerate.
+The original independently developed patch enables a second RT713 endpoint in `soc-acpi-intel-arl-match.c`, allowing the internal microphone to enumerate.
 
 ## Hardware validation
 
@@ -49,6 +53,8 @@ arecord -D plughw:1,4 -f S16_LE -r 48000 -c 2 -d 5 /tmp/upstream-mic-test.wav &&
 - **ChatGPT (OpenAI)** — AI-assisted kernel debugging, patch development, deployment and documentation.
 
 Developed collaboratively using an AI-first software engineering workflow.
+
+JJ Gault is credited for the existing upstream RT713 VB and dual RT1320 implementation. The exact upstream source revision used for our local test build has not been recovered.
 
 Original Linux kernel contributors retain their respective copyright and attribution.
 
